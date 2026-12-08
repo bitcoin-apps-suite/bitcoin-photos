@@ -8,6 +8,7 @@ import DevSidebar from '@/components/DevSidebar';
 import MinimalDock from '@/components/MinimalDock';
 import { Camera, Zap, Globe, TrendingUp, Shield, Database, Coins, Building2, Users, Award, ArrowRight, CheckCircle, Network, Brain } from 'lucide-react';
 import './AboutPage.css';
+import { Amendments, AmendmentMark, AMENDMENT_TEXT } from '@/components/Amendments';
 
 export default function AboutPage() {
   return (
@@ -18,6 +19,14 @@ export default function AboutPage() {
 
       <div className="pt-16 pl-64 pr-6 pb-20">
         <div className="about-container">
+          <Amendments
+            items={[
+              AMENDMENT_TEXT.noDividends,
+              AMENDMENT_TEXT.noOffer,
+              AMENDMENT_TEXT.noTrading,
+              'the site title, description and About and Help pop-ups no longer say image shares can be traded or that users earn $bPhotos tokens.',
+            ]}
+          />
           {/* Hero Section */}
           <section className="about-hero">
             <div className="hero-content">
@@ -33,8 +42,8 @@ export default function AboutPage() {
               
               <p className="hero-subtitle">
                 Bitcoin Photos is the world&apos;s first decentralized marketplace for instant 
-                commercial image licensing, powered by Teranode&apos;s infinite scalability and 
-                backed by dividend-bearing $bPhotos equity tokens.
+                commercial image licensing, powered by Teranode&apos;s infinite scalability<del> and 
+                backed by dividend-bearing $bPhotos equity tokens</del> <AmendmentMark n={1} />.
               </p>
 
               <div className="hero-actions">
@@ -167,7 +176,7 @@ export default function AboutPage() {
           <section className="about-section alt-bg">
             <div className="section-header">
               <h2>$bPhotos: More Than a Token</h2>
-              <p>Utility token AND dividend-bearing equity in $bPhotos Corp</p>
+              <p><del>Utility token AND dividend-bearing equity in $bPhotos Corp</del> <AmendmentMark n={1} /></p>
             </div>
 
             <div className="tokenomics-grid">
@@ -179,7 +188,7 @@ export default function AboutPage() {
                 <ul className="feature-list">
                   <li><CheckCircle className="check-icon" />Pay for image licenses</li>
                   <li><CheckCircle className="check-icon" />Upload and mint content</li>
-                  <li><CheckCircle className="check-icon" />Trade on the exchange</li>
+                  <li><CheckCircle className="check-icon" /><del>Trade on the exchange</del> <AmendmentMark n={3} /></li>
                   <li><CheckCircle className="check-icon" />Platform governance voting</li>
                 </ul>
               </div>
@@ -187,20 +196,20 @@ export default function AboutPage() {
               <div className="tokenomics-card secondary">
                 <div className="card-header">
                   <Building2 className="card-icon" />
-                  <h3>Equity Share</h3>
+                  <h3><del>Equity Share</del> <AmendmentMark n={1} /></h3>
                 </div>
                 <ul className="feature-list">
-                  <li><CheckCircle className="check-icon" />Dividend-bearing stock in $bPhotos Corp</li>
-                  <li><CheckCircle className="check-icon" />Subsidiary of $bCorp ecosystem</li>
-                  <li><CheckCircle className="check-icon" />Revenue sharing from all transactions</li>
-                  <li><CheckCircle className="check-icon" />Appreciates with platform growth</li>
+                  <li><CheckCircle className="check-icon" /><del>Dividend-bearing stock in $bPhotos Corp</del> <AmendmentMark n={1} /></li>
+                  <li><CheckCircle className="check-icon" /><del>Subsidiary of $bCorp ecosystem</del> <AmendmentMark n={2} /></li>
+                  <li><CheckCircle className="check-icon" /><del>Revenue sharing from all transactions</del> <AmendmentMark n={1} /></li>
+                  <li><CheckCircle className="check-icon" /><del>Appreciates with platform growth</del> <AmendmentMark n={2} /></li>
                 </ul>
               </div>
             </div>
 
             <div className="economics-flow">
               <h3>The Economic Engine</h3>
-              <p>Every transaction generates revenue → $bPhotos holders receive dividends → More holders join → Platform scales → Revenue grows → Cycle repeats</p>
+              <p><del>Every transaction generates revenue → $bPhotos holders receive dividends → More holders join → Platform scales → Revenue grows → Cycle repeats</del> <AmendmentMark n={1} /></p>
             </div>
           </section>
 
@@ -320,14 +329,14 @@ export default function AboutPage() {
           <section className="about-cta">
             <div className="cta-content">
               <h2>Join the Visual Commerce Revolution</h2>
-              <p>Whether you&apos;re a creator, investor, or business owner, Bitcoin Photos offers unprecedented opportunities in the new digital economy.</p>
+              <p><del>Whether you&apos;re a creator, investor, or business owner, Bitcoin Photos offers unprecedented opportunities in the new digital economy.</del> <AmendmentMark n={2} /></p>
               
               <div className="cta-actions">
                 <Link href="/upload" className="btn-primary large">
                   Start Creating Content
                 </Link>
                 <Link href="/token" className="btn-secondary large">
-                  Invest in $bPhotos
+                  <del>Invest in $bPhotos</del> <AmendmentMark n={2} />
                 </Link>
               </div>
 

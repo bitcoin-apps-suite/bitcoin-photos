@@ -7,6 +7,7 @@ import CleanTaskbar from '@/components/CleanTaskbar';
 import DevSidebar from '@/components/DevSidebar';
 import MinimalDock from '@/components/MinimalDock';
 import { Upload, Coins, TrendingUp, Shield, BookOpen, FileText, HelpCircle, ExternalLink, ChevronRight, Search } from 'lucide-react';
+import { Amendments, AmendmentMark, AMENDMENT_TEXT } from '@/components/Amendments';
 
 interface DocSection {
   id: string;
@@ -19,6 +20,17 @@ interface DocItem {
   id: string;
   title: string;
   content: string;
+}
+
+// Renders ~~struck~~ text as <del> and [A1] as an amendment marker.
+function renderAmended(text: string): React.ReactNode {
+  if (!text.includes('~~') && !/\[A\d+\]/.test(text)) return text;
+  return text.split(/(~~[^~]+~~|\[A\d+\])/).map((part, i) => {
+    if (part.startsWith('~~') && part.endsWith('~~')) return <del key={i}>{part.slice(2, -2)}</del>;
+    const m = part.match(/^\[A(\d+)\]$/);
+    if (m) return <AmendmentMark key={i} n={Number(m[1])} />;
+    return part;
+  });
 }
 
 export default function DocsPage() {
@@ -179,10 +191,10 @@ Key Features:
 • 24/7 trading availability
 
 **Trading Benefits:**
-• Instant liquidity for photo investments
-• Diversified portfolio opportunities
+• ~~Instant liquidity for photo investments~~ [A3]
+• ~~Diversified portfolio opportunities~~ [A2]
 • Creator royalties on all trades
-• Compound returns through share appreciation`
+• ~~Compound returns through share appreciation~~ [A2]`
         },
         {
           id: 'exchange-features',
@@ -203,9 +215,9 @@ Key Features:
 
 **Advanced Features:**
 • Share lending and borrowing
-• Liquidity pool participation
+• ~~Liquidity pool participation~~ [A3]
 • Automated trading bots
-• Cross-collection arbitrage opportunities
+• ~~Cross-collection arbitrage opportunities~~ [A3]
 
 **Fee Structure:**
 • Trading fee: 0.25% per transaction
@@ -215,8 +227,8 @@ Key Features:
         },
         {
           id: 'investment-strategies',
-          title: 'Investment Strategies',
-          content: `Maximize your returns with proven strategies:
+          title: 'Strategies',
+          content: `~~Maximize your returns with proven strategies:~~ [A2]
 
 **For Creators:**
 • Upload consistently to build following
@@ -224,7 +236,7 @@ Key Features:
 • Engage with your share holders
 • Create themed collections for higher value
 
-**For Investors:**
+~~For Investors:~~ [A2]
 • Research creator portfolios and trends
 • Diversify across multiple collections
 • Monitor trending categories and themes
@@ -237,9 +249,9 @@ Key Features:
 • Stay informed about market trends
 
 **Long-term Strategies:**
-• Hold shares of promising creators
+• ~~Hold shares of promising creators~~ [A2]
 • Participate in platform governance
-• Stake $bPhotos for additional rewards
+• ~~Stake $bPhotos for additional rewards~~ [A1]
 • Build reputation as a tastemaker`
         }
       ]
@@ -264,7 +276,7 @@ Key Features:
 • Upload payments (0.1 $bPhotos per photo)
 • Share trading currency
 • Platform governance voting
-• Staking rewards
+• ~~Staking rewards~~ [A1]
 • Creator incentives and rewards
 
 **Distribution:**
@@ -286,10 +298,10 @@ Key Features:
 • Daily creator rewards: Based on engagement
 
 **For Traders:**
-• Successful trading profits
-• Liquidity provision rewards
+• ~~Successful trading profits~~ [A3]
+• ~~Liquidity provision rewards~~ [A3]
 • Referral bonuses: 1% of referee's trading volume
-• Market maker incentives
+• ~~Market maker incentives~~ [A3]
 
 **For Community:**
 • Platform governance participation
@@ -298,9 +310,9 @@ Key Features:
 • Social media promotion rewards
 
 **Staking Rewards:**
-• Stake $bPhotos for 8-12% APY
+• ~~Stake $bPhotos for 8-12% APY~~ [A1]
 • Staking tiers unlock additional features
-• Compound rewards automatically
+• ~~Compound rewards automatically~~ [A1]
 • No lock-up periods or penalties`
         },
         {
@@ -563,7 +575,7 @@ const nftData = await fetch('/api/nft/' + nftId, {
 
 **General:**
 Q: Is Bitcoin Photos free to use?
-A: Uploading costs 0.1 $bPhotos but rewards 10 $bPhotos, making it profitable.
+A: ~~Uploading costs 0.1 $bPhotos but rewards 10 $bPhotos, making it profitable.~~ [A1]
 
 Q: How long does NFT minting take?
 A: Typically 30-60 seconds per photo.
@@ -737,6 +749,14 @@ A: Yes, all photos are encrypted before upload and stored securely.`
 
             {/* Main Content */}
             <div className="lg:col-span-3">
+              <Amendments
+                items={[
+                  AMENDMENT_TEXT.noDividends,
+                  AMENDMENT_TEXT.noOffer,
+                  AMENDMENT_TEXT.noTrading,
+                  'the "Investment Strategies" heading in the docs menu has been renamed "Strategies".',
+                ]}
+              />
               {currentSection && (
                 <div className="space-y-8">
                   {currentSection.items.map((item) => (
@@ -770,7 +790,7 @@ A: Yes, all photos are encrypted before upload and stored securely.`
                             return (
                               <div key={index} className="flex items-start space-x-2 mb-2">
                                 <span className="text-primary-500 mt-1">•</span>
-                                <span className="text-white/80">{paragraph.slice(2)}</span>
+                                <span className="text-white/80">{renderAmended(paragraph.slice(2))}</span>
                               </div>
                             );
                           }
@@ -779,14 +799,14 @@ A: Yes, all photos are encrypted before upload and stored securely.`
                             return (
                               <div key={index} className="flex items-start space-x-2 mb-2">
                                 <span className="text-primary-500 font-semibold">{paragraph.match(/^\d+\./)?.[0]}</span>
-                                <span className="text-white/80">{paragraph.replace(/^\d+\.\s*/, '')}</span>
+                                <span className="text-white/80">{renderAmended(paragraph.replace(/^\d+\.\s*/, ''))}</span>
                               </div>
                             );
                           }
                           
                           return (
                             <p key={index} className="text-white/80 mb-4 leading-relaxed">
-                              {paragraph}
+                              {renderAmended(paragraph)}
                             </p>
                           );
                         })}

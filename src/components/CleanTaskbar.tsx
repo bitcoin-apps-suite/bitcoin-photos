@@ -33,7 +33,7 @@ const CleanTaskbar: React.FC<TaskbarProps> = ({ className = '' }) => {
       items: [
         { label: 'Home', action: () => window.location.assign('/') },
         { divider: true },
-        { label: 'About Bitcoin Photos', action: () => alert('Bitcoin Photos\n\nAuto-NFT your photos, encrypt them, and trade image shares on Bitcoin.\n\n© 2025 The Bitcoin Corporation LTD') },
+        { label: 'About Bitcoin Photos', action: () => alert('Bitcoin Photos\n\nAuto-NFT your photos and encrypt them on Bitcoin.\n\n© 2025 The Bitcoin Corporation LTD') },
         { label: 'Features', action: () => window.location.assign('/landing') },
         { divider: true },
         { label: 'Trading Exchange', action: () => window.location.assign('/exchange') },
@@ -123,7 +123,7 @@ const CleanTaskbar: React.FC<TaskbarProps> = ({ className = '' }) => {
     {
       label: 'Help',
       items: [
-        { label: 'Bitcoin Photos Help', shortcut: '⌘?', action: () => alert('Bitcoin Photos\n\nAuto-NFT your photos and trade image shares on Bitcoin') },
+        { label: 'Bitcoin Photos Help', shortcut: '⌘?', action: () => alert('Bitcoin Photos\n\nAuto-NFT your photos and encrypt them on Bitcoin') },
         { label: 'Getting Started', action: () => window.location.assign('/landing') },
         { divider: true },
         { label: 'GitHub Repository', href: 'https://github.com/bitcoin-apps-suite/bitcoin-photos' },
