@@ -19,7 +19,14 @@ export default function AboutPage() {
 
       <div className="pt-16 pl-64 pr-6 pb-20">
         <div className="about-container">
-          <Amendments items={[AMENDMENT_TEXT.noDividends, AMENDMENT_TEXT.noOffer, AMENDMENT_TEXT.noTrading]} />
+          <Amendments
+            items={[
+              AMENDMENT_TEXT.noDividends,
+              AMENDMENT_TEXT.noOffer,
+              AMENDMENT_TEXT.noTrading,
+              'the site title, description and About and Help pop-ups no longer say image shares can be traded or that users earn $bPhotos tokens.',
+            ]}
+          />
           {/* Hero Section */}
           <section className="about-hero">
             <div className="hero-content">
