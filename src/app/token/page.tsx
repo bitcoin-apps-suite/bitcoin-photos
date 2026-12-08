@@ -6,6 +6,7 @@ import CleanTaskbar from '@/components/CleanTaskbar';
 import DevSidebar from '@/components/DevSidebar';
 import MinimalDock from '@/components/MinimalDock';
 import './TokenPage.css';
+import { Amendments, AmendmentMark, AMENDMENT_TEXT } from '@/components/Amendments';
 
 export default function TokenPage() {
   return (
@@ -16,6 +17,7 @@ export default function TokenPage() {
       
       <div className="token-page">
         <div className="token-container">
+        <Amendments items={[AMENDMENT_TEXT.noDividends]} />
         {/* Hero Section */}
         <section className="token-hero">
           <h1><span style={{color: '#ffffff'}}>The</span> Bitcoin Photos <span style={{color: '#ffffff'}}>Token</span></h1>
@@ -81,7 +83,7 @@ export default function TokenPage() {
                 <li>Trading fee discounts</li>
                 <li>Premium feature access</li>
                 <li>Governance voting rights</li>
-                <li>Revenue sharing from trades</li>
+                <li><del>Revenue sharing from trades</del> <AmendmentMark n={1} /></li>
               </ul>
             </div>
           </div>
